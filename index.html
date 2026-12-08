@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1100">
-    <title>Mealhippo | Preview</title>
+    <title>Mealhippo </title>
     <meta name="description" content="mealhippo offers curated hospitality experiences that connect passionate hosts with community-minded attendees.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Marcellus&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,9 +23,13 @@
             --font-display: 'Marcellus', 'Playfair Display', Georgia, serif;
             --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
             --card-w: 260px;
-            --card-h: 340px;
+            --card-h: 385px;
             --ring-radius: 300px;
             --ring-stage-pad: 94px;
+            /* New variables for the linear slider */
+            --slider-gap: 24px;
+            --slider-card-w: 260px;
+            --slider-card-h: 385px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -62,15 +66,16 @@
             border-radius: 3px;
         }
 
-        /* ===== SLIM NAV - UNTOUCHED ===== */
+        /* ===== NAV ===== */
         nav {
             position: sticky;
             top: 0;
-            background: var(--brand-forest);
+            background: #000;
             z-index: 1000;
             border-bottom: none;
-            padding: 0;
-            height: 22px;
+            padding: 6px 0;
+            height: auto;
+            min-height: 38px;
             display: flex;
             align-items: center;
             font-family: var(--font-body);
@@ -98,7 +103,8 @@
             list-style: none;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 1.4rem;
             margin: 0;
             padding: 0;
         }
@@ -107,9 +113,9 @@
             text-decoration: none;
             color: #fff;
             font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 0.95rem;
-            line-height: 1;
+            font-weight: 800;
+            font-size: 1.35rem;
+            line-height: 1.2;
             display: block;
             letter-spacing: 0.04em;
             transition: color 0.3s ease;
@@ -120,10 +126,10 @@
         #nav-links .nav-cta {
             background-color: var(--accent);
             color: var(--primary);
-            padding: 0.15rem 0.7rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.78rem;
+            font-weight: 800;
+            font-size: 1.05rem;
             text-transform: uppercase;
             letter-spacing: 0.09em;
         }
@@ -131,7 +137,7 @@
         /* Buttons */
         .btn {
             display: inline-block;
-            padding: 12px 28px;
+            padding: 14px 32px;
             border-radius: 30px;
             text-decoration: none;
             font-family: var(--font-body);
@@ -139,7 +145,7 @@
             transition: all 0.3s ease;
             cursor: pointer;
             border: none;
-            font-size: 17px;
+            font-size: 20px;
             letter-spacing: 0.04em;
         }
 
@@ -162,7 +168,20 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
         }
 
-        /* ===== HERO - SOLE IMAGE ONLY, FITTED TO 1100 VIEWPORT ===== */
+        /* ===== SEO ===== */
+        .sr-only {
+            position: absolute !important;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== HERO ===== */
         section.hero {
             position: relative;
             width: 100%;
@@ -184,10 +203,10 @@
             object-position: center top;
         }
 
-        /* ===== ROTATING CARDS ===== */
-        .rotating-cards {
+        /* ===== LINEAR SLIDER (Replaces rotating ring) ===== */
+        .linear-slider {
             position: relative;
-            padding: 0 0 60px;
+            padding: 40px 0 60px;
             background:
                 radial-gradient(circle at 50% 0%, rgba(85, 107, 47, 0.45) 0%, transparent 60%),
                 #000000;
@@ -195,59 +214,46 @@
             border-radius: 40px 40px 0 0;
         }
 
-        .ring-stage {
+        .slider-track-wrapper {
+            width: 100%;
+            overflow: hidden;
             position: relative;
-            height: calc(var(--card-h) + var(--ring-stage-pad));
+            cursor: grab;
+            padding: 20px 0;
+        }
+        .slider-track-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .slider-track {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1400px;
-            perspective-origin: 50% 50%;
-        }
-
-        .ring-stage::before {
-            content: '';
-            position: absolute;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 620px;
-            max-width: 90vw;
-            height: 100px;
-            background: radial-gradient(ellipse at center, rgba(255, 209, 102, 0.22), transparent 70%);
-            filter: blur(14px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .card-ring {
-            position: relative;
-            width: var(--card-w);
-            height: var(--card-h);
-            transform-style: preserve-3d;
-            transform: rotateY(0deg);
-            animation: ringSpin 26s linear infinite;
+            gap: var(--slider-gap);
+            padding: 0 calc(50% - var(--slider-card-w) / 2);
             will-change: transform;
-            z-index: 1;
+            /* Animation that moves cards in a straight line */
+            animation: slideLinear 28s linear infinite;
         }
 
-        .ring-stage:hover .card-ring,
-        .ring-stage:focus-within .card-ring,
-        .card-ring.is-paused {
+        .linear-slider:hover .slider-track,
+        .linear-slider:focus-within .slider-track,
+        .slider-track.is-paused {
             animation-play-state: paused;
         }
 
-        @keyframes ringSpin {
-            from { transform: rotateY(0deg); }
-            to   { transform: rotateY(360deg); }
+        @keyframes slideLinear {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-1 * (var(--slider-card-w) * 6 + var(--slider-gap) * 6)));
+            }
         }
 
-        .rot-card {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: var(--card-w);
-            height: var(--card-h);
+        /* Individual Card Styles */
+        .slide-card {
+            flex: 0 0 var(--slider-card-w);
+            width: var(--slider-card-w);
+            height: var(--slider-card-h);
             display: flex;
             flex-direction: column;
             border-radius: 20px;
@@ -255,27 +261,24 @@
             background: #1e2a12;
             border: 1px solid rgba(255, 209, 102, 0.28);
             box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6);
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--ring-radius));
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .rot-card:hover {
+        .slide-card:hover {
             border-color: var(--accent);
             box-shadow: 0 22px 55px rgba(255, 209, 102, 0.28);
         }
 
-        .rot-card img {
+        .slide-card img {
             width: 100%;
-            height: 58%;
+            height: 52%;
             object-fit: cover;
             display: block;
-            flex: 0 0 58%;
+            flex: 0 0 52%;
             filter: saturate(1.05);
         }
 
-        .rot-card-body {
+        .slide-card-body {
             padding: 14px 16px 16px;
             display: flex;
             flex-direction: column;
@@ -283,26 +286,27 @@
             flex: 1;
         }
 
-        .rot-card-body h3 {
+        .slide-card-body h3 {
             font-family: var(--font-display);
-            font-size: 1.35rem;
+            font-size: 1.60rem;
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
             color: var(--accent);
         }
 
-        .rot-card-body p {
+        .slide-card-body p {
             font-family: var(--font-body);
-            font-size: 0.95rem;
-            line-height: 1.55;
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.45;
             color: #d6ddcc;
         }
 
-        .rot-card-tag {
+        .slide-card-tag {
             margin-top: auto;
             font-family: var(--font-body);
-            font-size: 0.72rem;
+            font-size: 0.95rem;
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: #a8c48a;
@@ -311,39 +315,44 @@
 
         @media (max-width: 768px) {
             :root {
-                --card-w: 195px;
-                --card-h: 265px;
-                --ring-radius: 220px;
-                --ring-stage-pad: 78px;
+                --slider-card-w: 195px;
+                --slider-card-h: 305px;
+                --slider-gap: 16px;
             }
-            .rotating-cards { padding: 0 0 45px; border-radius: 28px 28px 0 0; }
-            .ring-stage { perspective: 1000px; }
-            .rot-card-body { padding: 10px 12px 12px; }
-            .rot-card-body h3 { font-size: 1.15rem; }
-            .rot-card-body p { font-size: 0.82rem; }
+            .linear-slider { padding: 25px 0 45px; border-radius: 28px 28px 0 0; }
+            .slide-card-body { padding: 10px 12px 12px; }
+            .slide-card-body h3 { font-size: 1.35rem; }
+            .slide-card-body p { font-size: 1.22rem; }
+            @keyframes slideLinear {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-1 * (var(--slider-card-w) * 6 + var(--slider-gap) * 6))); }
+            }
         }
 
         @media (max-width: 420px) {
             :root {
-                --card-w: 165px;
-                --card-h: 230px;
-                --ring-radius: 185px;
-                --ring-stage-pad: 56px;
+                --slider-card-w: 165px;
+                --slider-card-h: 265px;
+                --slider-gap: 12px;
+            }
+            @keyframes slideLinear {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-1 * (var(--slider-card-w) * 6 + var(--slider-gap) * 6))); }
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .card-ring { animation: none; transform: rotateY(-20deg); }
+            .slider-track { animation: none; transform: translateX(0); }
         }
 
-        /* Clients */
+        /* Clients / Portfolio */
         .clients { padding: 60px 0; background-color: var(--light); }
 
         .section-title { text-align: center; margin-bottom: 55px; position: relative; }
 
         .section-title h2 {
             font-family: var(--font-display);
-            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-size: clamp(2.7rem, 4.8vw, 3.9rem);
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
@@ -377,21 +386,32 @@
 
         .clients .service-content {
             padding: 0;
-            max-width: 800px;
+            max-width: 950px;
             margin: 0 auto;
             text-align: center;
         }
 
         .clients .service-content p {
             font-family: var(--font-body);
-            font-size: 1.3rem;
-            line-height: 1.7;
+            font-size: 2.20rem;
+            font-weight: 700;
+            line-height: 1.50;
             letter-spacing: 0.005em;
             color: #d6ddcc;
         }
 
-        /* What We Do */
-        .what-we-do { padding: 100px 0; background: #1a1a1a; }
+        /* ===== WHAT WE DO - LIGHTER COLOUR SCHEME ===== */
+        .what-we-do {
+            padding: 100px 0;
+            background: #f7f4ed; /* Lighter, warm off-white background */
+        }
+
+        .what-we-do .section-title h2 {
+            color: #3e362e; /* Darker text for contrast on light bg */
+        }
+        .what-we-do .section-title h2::after {
+            background-color: #c9a24b; /* Deeper gold accent for the underline */
+        }
 
         .services {
             display: grid;
@@ -401,19 +421,19 @@
         }
 
         .service-card {
-            background-color: var(--card-bg);
+            background-color: #ffffff; /* White cards on light bg */
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             height: 100%;
-            border: 1px solid #333;
+            border: 1px solid #e0d9cd; /* Subtle warm border */
         }
 
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #c9a24b; /* Gold hover */
         }
 
         .service-icon {
@@ -422,27 +442,28 @@
             align-items: center;
             justify-content: center;
             font-size: 3rem;
-            color: var(--accent);
-            background-color: rgba(255, 209, 102, 0.1);
+            color: #c9a24b; /* Gold icons */
+            background-color: rgba(201, 162, 75, 0.08); /* Light gold tint */
         }
 
         .service-content { padding: 30px; }
 
         .service-content h3 {
             margin-bottom: 14px;
-            color: var(--accent);
+            color: #3e362e; /* Dark text */
             font-family: var(--font-display);
-            font-size: 1.65rem;
+            font-size: 1.95rem;
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
         }
 
         .service-content p {
-            color: #ddd;
+            color: #5a5449; /* Medium dark grey-brown */
             font-family: var(--font-body);
-            font-size: 1.08rem;
-            line-height: 1.7;
+            font-size: 1.55rem;
+            font-weight: 600;
+            line-height: 1.55;
         }
 
         /* How It Works */
@@ -481,7 +502,7 @@
             padding: 40px 30px;
             flex: 1;
             min-width: 250px;
-            max-width: 300px;
+            max-width: 320px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: transform 0.3s ease;
         }
@@ -490,7 +511,7 @@
 
         .step-number {
             font-family: var(--font-display);
-            font-size: 3.4rem;
+            font-size: 3.9rem;
             font-weight: 400;
             line-height: 1;
             letter-spacing: 0.02em;
@@ -505,7 +526,7 @@
         .step-card h3 {
             margin-bottom: 14px;
             font-family: var(--font-display);
-            font-size: 1.65rem;
+            font-size: 1.95rem;
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
@@ -515,8 +536,9 @@
         .step-card p {
             color: #ddd;
             font-family: var(--font-body);
-            font-size: 1.05rem;
-            line-height: 1.7;
+            font-size: 1.50rem;
+            font-weight: 600;
+            line-height: 1.55;
         }
 
         /* Why Us */
@@ -551,7 +573,7 @@
             color: var(--accent);
             margin-bottom: 14px;
             font-family: var(--font-display);
-            font-size: 1.55rem;
+            font-size: 1.85rem;
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
@@ -560,8 +582,9 @@
         .advantage-card p {
             color: #ddd;
             font-family: var(--font-body);
-            font-size: 1.05rem;
-            line-height: 1.7;
+            font-size: 1.50rem;
+            font-weight: 600;
+            line-height: 1.55;
         }
 
         /* CTA */
@@ -587,7 +610,7 @@
 
         .cta h2 {
             font-family: var(--font-display);
-            font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+            font-size: clamp(2.9rem, 5.2vw, 4.1rem);
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 1.15;
@@ -597,10 +620,11 @@
 
         .cta p {
             font-family: var(--font-body);
-            font-size: 1.3rem;
-            line-height: 1.7;
+            font-size: 2.10rem;
+            font-weight: 700;
+            line-height: 1.50;
             letter-spacing: 0.005em;
-            max-width: 700px;
+            max-width: 850px;
             margin: 0 auto 40px;
             opacity: 0.92;
             position: relative;
@@ -658,13 +682,13 @@
         .footer-column > p {
             margin-left: auto;
             margin-right: auto;
-            max-width: 340px;
+            max-width: 360px;
             color: #ddd;
         }
 
         footer h3 {
             font-family: var(--font-body);
-            font-size: 1.15rem;
+            font-size: 1.35rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -677,8 +701,9 @@
         footer .footer-links a,
         footer .contact-info span {
             font-family: var(--font-body);
-            font-size: 1.02rem;
-            line-height: 1.7;
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.6;
             color: rgba(255, 255, 255, 0.75);
         }
 
@@ -703,7 +728,8 @@
 
         .copyright p {
             font-family: var(--font-body);
-            font-size: 0.95rem;
+            font-size: 1.25rem;
+            font-weight: 600;
             letter-spacing: 0.03em;
             color: #a3ad97;
         }
@@ -723,64 +749,121 @@
                 <li><a href="case-studies.html">Case Studies</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="https://tally.so/r/3lLGyp" class="nav-cta">Sign Up</a></li>
+                <li><a href="case-studies" class="nav-cta">Sign Up</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="hero">
-        <img src="https://i.ibb.co/hFXbFmVz/IMG-20261108-WA7831.jpg" alt="mealhippo hero" class="hero-img" decoding="async">
+    <section class="hero" aria-label="Hero">
+        <h1 class="sr-only">Mealhippo</h1>
+        <p class="sr-only">
+            Mealhippo is a social platform that uses meal cards to give people
+            access to curated spaces for business dinners, social hubs,
+            experiential learning, and community events.
+        </p>
+        
+        <img  src="https://i.ibb.co/Q3FsBg2B/IMG-20261114-WA8182.jpg" alt="IMG 20261114 WA8182"  class="hero-img" decoding="async" >
     </section>
 
-    <section class="rotating-cards" aria-label="Featured experiences">
-        <div class="ring-stage">
-            <div class="card-ring">
-                <article class="rot-card" style="--i:0">
-                    <img src="https://picsum.photos/seed/mealcarta-farm/600/420" alt="Long farm table set outdoors" loading="lazy">
-                    <div class="rot-card-body">
+    <!-- CHANGED FROM ROTATING RING TO LINEAR SLIDER -->
+    <section class="linear-slider" aria-label="Featured experiences">
+        <div class="slider-track-wrapper">
+            <div class="slider-track">
+                <article class="slide-card" style="--i:0">
+                    <img src="https://i.ibb.co/4ggw4zXs/IMG-20261113-WA9827.jpg" alt="IMG 20261113 WA9827" loading="lazy">
+                    <div class="slide-card-body">
                         <h3>Business dinners</h3>
                         <p>These dinners help coordinate mutual business relationships.</p>
-                        <span class="rot-card-tag">Seasonal &middot; Outdoor</span>
+                        <span class="slide-card-tag">Seasonal &middot; Outdoor</span>
                     </div>
                 </article>
-                <article class="rot-card" style="--i:1">
-                    <img src="https://picsum.photos/seed/mealcarta-rooftop/600/420" alt="Rooftop dinner at dusk" loading="lazy">
-                    <div class="rot-card-body">
-                        <h3>Social hubs</h3>
+                <article class="slide-card" style="--i:1">
+                    <img src="https://i.ibb.co/bj83hm6x/IMG-91784ce1-ed06-4152-a383-26267f65ba37.jpg" alt="IMG 91784ce1 ed06 4152 a383 26267f65ba37" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Networking blitz</h3>
                         <p>Experiential arrangements to keep you dialed in to community.</p>
-                        <span class="rot-card-tag">City &middot; Evening</span>
+                        <span class="slide-card-tag">City &middot; Evening</span>
                     </div>
                 </article>
-                <article class="rot-card" style="--i:2">
-                    <img src="https://picsum.photos/seed/mealcarta-kitchen/600/420" alt="Hands cooking in a shared kitchen" loading="lazy">
-                    <div class="rot-card-body">
+                <article class="slide-card" style="--i:2">
+                    <img src="https://i.ibb.co/kVxwnHfL/pexels-alejandra-montenegro-1146787-18279964.jpg" alt="pexels alejandra montenegro 1146787 18279964" loading="lazy">
+                    <div class="slide-card-body">
                         <h3>Experiential Learning</h3>
                         <p>Discover new things, engage with the builders of tomorrow; find hosts and attendees intent on showing and sharing knowledge.</p>
-                        <span class="rot-card-tag">Workshop &middot; Hands-on</span>
+                        <span class="slide-card-tag">Workshop &middot; Hands-on</span>
                     </div>
                 </article>
-                <article class="rot-card" style="--i:3">
-                    <img src="https://picsum.photos/seed/mealcarta-orchard/600/420" alt="Picnic under orchard trees" loading="lazy">
-                    <div class="rot-card-body">
-                        <h3>Orchard Picnics</h3>
-                        <p>Blankets, baskets and slow afternoons under the trees.</p>
-                        <span class="rot-card-tag">Daylight &middot; Family</span>
+                <article class="slide-card" style="--i:3">
+                    <img src="https://i.ibb.co/gLyLxD14/sincerely-media-d-Gx-Oge-XAXm8-unsplash.jpg" alt="sincerely media d Gx Oge XAXm8 unsplash" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Parent-con</h3>
+                        <p>Moving together in the art of raising better citizens.</p>
+                        <span class="slide-card-tag">Daylight &middot; Family</span>
                     </div>
                 </article>
-                <article class="rot-card" style="--i:4">
-                    <img src="https://picsum.photos/seed/mealcarta-chef/600/420" alt="Chef plating a dish at the counter" loading="lazy">
-                    <div class="rot-card-body">
-                        <h3>Mealcards</h3>
-                        <p>These are digital tokens and or printed cards that pay for meals in curated spaces.</p>
-                        <span class="rot-card-tag">Intimate &middot; Tasting</span>
+                <article class="slide-card" style="--i:4">
+                    <img src="https://i.ibb.co/Mx2VT7S5/IMG-58199f35-b680-4957-8493-7f10c2e820f9.jpg" alt="IMG 58199f35 b680 4957 8493 7f10c2e820f9" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Social hub</h3>
+                        <p>Interactive spaces to interest you in the human and natural environment.</p>
+                        <span class="slide-card-tag">Intimate &middot; Tasting</span>
                     </div>
                 </article>
-                <article class="rot-card" style="--i:5">
-                    <img src="https://picsum.photos/seed/mealcarta-brunch/600/420" alt="Community brunch spread" loading="lazy">
-                    <div class="rot-card-body">
-                        <h3>Community Brunch</h3>
-                        <p>Weekend gatherings that turn neighbours into regulars.</p>
-                        <span class="rot-card-tag">Weekend &middot; Social</span>
+                <article class="slide-card" style="--i:5">
+                    <img src="https://i.ibb.co/Pv6WKpR9/IMG-20261113-WA0068.jpg" alt="IMG 20261113 WA0068" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>mealcards</h3>
+                        <p>Finding creative ways to keep connecting together</p>
+                        <span class="slide-card-tag">Weekend &middot; Social</span>
+                    </div>
+                </article>
+                <!-- Duplicated for seamless looping -->
+                <article class="slide-card" style="--i:6" aria-hidden="true">
+                    <img src="https://i.ibb.co/4ggw4zXs/IMG-20261113-WA9827.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Business dinners</h3>
+                        <p>These dinners help coordinate mutual business relationships.</p>
+                        <span class="slide-card-tag">Seasonal &middot; Outdoor</span>
+                    </div>
+                </article>
+                <article class="slide-card" style="--i:7" aria-hidden="true">
+                    <img src="https://i.ibb.co/bj83hm6x/IMG-91784ce1-ed06-4152-a383-26267f65ba37.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Networking blitz</h3>
+                        <p>Experiential arrangements to keep you dialed in to community.</p>
+                        <span class="slide-card-tag">City &middot; Evening</span>
+                    </div>
+                </article>
+                <article class="slide-card" style="--i:8" aria-hidden="true">
+                    <img src="https://i.ibb.co/kVxwnHfL/pexels-alejandra-montenegro-1146787-18279964.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Experiential Learning</h3>
+                        <p>Discover new things, engage with the builders of tomorrow; find hosts and attendees intent on showing and sharing knowledge.</p>
+                        <span class="slide-card-tag">Workshop &middot; Hands-on</span>
+                    </div>
+                </article>
+                <article class="slide-card" style="--i:9" aria-hidden="true">
+                    <img src="https://i.ibb.co/gLyLxD14/sincerely-media-d-Gx-Oge-XAXm8-unsplash.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Parent-con</h3>
+                        <p>Moving together in the art of raising better citizens.</p>
+                        <span class="slide-card-tag">Daylight &middot; Family</span>
+                    </div>
+                </article>
+                <article class="slide-card" style="--i:10" aria-hidden="true">
+                    <img src="https://i.ibb.co/Mx2VT7S5/IMG-58199f35-b680-4957-8493-7f10c2e820f9.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>Social hub</h3>
+                        <p>Interactive spaces to interest you in the human and natural environment.</p>
+                        <span class="slide-card-tag">Intimate &middot; Tasting</span>
+                    </div>
+                </article>
+                <article class="slide-card" style="--i:11" aria-hidden="true">
+                    <img src="https://i.ibb.co/Pv6WKpR9/IMG-20261113-WA0068.jpg" alt="" loading="lazy">
+                    <div class="slide-card-body">
+                        <h3>mealcards</h3>
+                        <p>Finding creative ways to keep connecting together</p>
+                        <span class="slide-card-tag">Weekend &middot; Social</span>
                     </div>
                 </article>
             </div>
@@ -793,11 +876,12 @@
                 <h2>Portfolio — What we focus on</h2>
             </div>
             <div class="service-content">
-                <p>MealHippo is a social platform that lets people use meal-cards as a tool to access spaces for business, networking, and community events.</p>
+                <p>MealHippo is a social platform that lets people use meal-cards as a tool or token to access spaces for business, networking, and community events.</p>
             </div>
         </div>
     </section>
 
+    <!-- WHAT WE OFFER - LIGHTER COLOURS -->
     <section class="what-we-do">
         <div class="container">
             <div class="section-title">
@@ -838,7 +922,7 @@
                 <div class="step-card">
                     <div class="step-number">1</div>
                     <h3>Discover Experiences</h3>
-                    <p>Browse our selection of gatherings in your area — from cooking classes, business meets, culinary tours, parents' meetups, nature hikes and reading clubs (and so on).</p>
+                    <p>Browse our selection of gatherings (when presented in flyer)in your area — from cooking classes, business meets, culinary tours, parents' meetups, nature hikes and reading clubs (and so on).</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">2</div>
@@ -892,9 +976,9 @@
     <section class="cta">
         <div class="container">
             <h2>Ready to Join Our Community?</h2>
-            <p>Buy a Mealcard and or sign-up (top via menu). Also you can shoot us a message via mail. Join the company of thousands.</p>
+            <p>Buy a Mealcard(when presented) and or join waitlist /sign-up (top via menu). Also you can shoot us a message via mail. Join the company of thousands.</p>
             <div class="cta-btns">
-                <a href="https://tally.so/r/3lLGyp" class="btn btn-light">Get a Mealcard</a>
+                <a href="case-studies.html" class="btn btn-light">Mealcard wait list</a>
                 <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
             </div>
         </div>
@@ -943,35 +1027,38 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const ringStage = document.querySelector('.ring-stage');
-            const cardRing = document.querySelector('.card-ring');
-            if (ringStage && cardRing) {
+            // Pause the linear slider on touch
+            const sliderTrack = document.querySelector('.slider-track');
+            const sliderWrapper = document.querySelector('.slider-track-wrapper');
+            if (sliderTrack && sliderWrapper) {
                 let visible = true;
                 let touching = false;
-                function updateRingPauseState() {
+                function updatePauseState() {
                     const shouldPause = !visible || touching;
-                    cardRing.classList.toggle('is-paused', shouldPause);
+                    sliderTrack.classList.toggle('is-paused', shouldPause);
                 }
                 if ('IntersectionObserver' in window) {
-                    const ringObserver = new IntersectionObserver((entries) => {
+                    const observer = new IntersectionObserver((entries) => {
                         entries.forEach(entry => {
                             visible = entry.isIntersecting;
-                            updateRingPauseState();
+                            updatePauseState();
                         });
                     }, { threshold: 0.1 });
-                    ringObserver.observe(ringStage);
+                    observer.observe(sliderWrapper);
                 }
-                ringStage.addEventListener('touchstart', () => {
+                sliderWrapper.addEventListener('touchstart', () => {
                     touching = true;
-                    updateRingPauseState();
+                    updatePauseState();
                 }, { passive: true });
                 const resumeTouch = () => {
                     touching = false;
-                    updateRingPauseState();
+                    updatePauseState();
                 };
-                ringStage.addEventListener('touchend', resumeTouch, { passive: true });
-                ringStage.addEventListener('touchcancel', resumeTouch, { passive: true });
+                sliderWrapper.addEventListener('touchend', resumeTouch, { passive: true });
+                sliderWrapper.addEventListener('touchcancel', resumeTouch, { passive: true });
             }
+
+            // Intersection observer for fade-in animations
             const observerOptions = { threshold: 0.1 };
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -981,6 +1068,7 @@
                     }
                 });
             }, observerOptions);
+
             document.querySelectorAll('.service-card').forEach(card => {
                 card.style.opacity = "0";
                 card.style.transform = "translateY(20px)";
@@ -1002,4 +1090,4 @@
         });
     </script>
 </body>
-  </html>
+    </html>
